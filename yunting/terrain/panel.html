@@ -1,0 +1,14 @@
+<div id="farms" hidden>
+ <div id="stops"><button data-day="1">第 1 日</button><button data-day="21">换习惯前</button><button data-day="42">第 42 日</button><button data-day="63">第 63 日</button></div>
+ <input id="days" type="range" min="1" max="63" value="21" step="1" aria-label="试养到第几天">
+ <div id="selectors">
+  <label>前 21 天<select id="before" aria-label="前 21 天的习惯"></select></label>
+  <button id="swap" title="交换前后习惯" aria-label="交换前后习惯">⇄</button>
+  <label>第 22 天起<select id="after" aria-label="从第 22 天开始的习惯"></select></label>
+ </div>
+ <button id="sameDay">看同一天的七座岛 <span aria-hidden="true">↗</span></button>
+</div>
+<div id="gallery" hidden>
+ <div id="forms"></div>
+ <button id="growView">从第一天养这座岛 <span aria-hidden="true">↗</span></button>
+</div>

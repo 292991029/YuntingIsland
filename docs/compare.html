@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>云汀岛 · 第三轮美术对照</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0 auto; padding:clamp(12px,2vw,34px);max-width:1770px;color:#ebeeef;background:#0a1125;font:15px/1.55 "Microsoft YaHei UI","PingFang SC",sans-serif}
+header,nav,.bar,footer{display:flex;flex-wrap:wrap;align-items:center;gap:12px}header,footer{justify-content:space-between}
+h1{font-size:clamp(22px,2.25vw,34px);color:#ffe4ac;margin:0;letter-spacing:.05em}h1 span{color:#edf5ff;font-weight:450;font-size:.73em}
+header small{display:block;color:#a7b5c9;font-size:14px}
+nav{gap:5px}
+button{background:#17223c;color:#c9d9e8;border:1px solid #2b3850;border-radius:5px;cursor:pointer;padding:7px 16px;font:inherit}
+button:hover,button:focus-visible{border-color:#93d5d0}
+button[aria-selected=true]{background:#bddfd7;color:#132238;border-color:#c8e5dd;font-weight:600}
+figure{margin:19px 0 10px;position:relative;overflow:hidden;background:#0c172b;aspect-ratio:16/9;outline:1px solid #293651;isolation:isolate}
+canvas,.layer,#handle,input[type=range]{position:absolute;inset:0;width:100%;height:100%}
+.layer{clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
+#handle{pointer-events:none;left:var(--cut);width:2px;background:#eceddbbc;box-shadow:0 0 5px #081329}
+#handle:after{content:'‹  ›';position:absolute;left:0;top:50%;transform:translate(-48%,-50%);font:600 19px/34px sans-serif;text-align:center;color:#142138;background:#fff1d8;width:34px;border-radius:50%}
+input[type=range]{cursor:ew-resize;opacity:0;margin:0;touch-action:none}
+figure:focus-within{outline:2px solid #ffd893}
+.tag{position:absolute;bottom:14px;pointer-events:none;font-size:14px;padding:5px 12px;background:#071126cf;border-radius:4px;color:#f4dfba}
+#old{left:14px}#new{right:14px;color:#b5ebe1}
+.bar{justify-content:space-between;gap:10px;color:#aebdd3;margin:15px 0 24px}
+#info{font-size:15px;color:#d6e1ed}
+footer{font-size:13px;color:#9eacc3;border-top:1px solid #263652;padding-top:12px}a{color:#bcdcd9;text-underline-offset:3px}
+@media(max-width:900px){nav{gap:4px}button{font-size:13px;padding:6px 9px}.tag{font-size:12px;padding:3px 7px}#old{left:7px;bottom:7px}#new{right:7px;bottom:7px}}
+</style>
+<header><div><h1>云汀岛 <span>／ 第三轮美术对照</span></h1><small>第 365 天　·　种子 217　·　相同日程与镜头　·　原始帧 1920 × 1080</small></div>
+<nav id="when" aria-label="时刻"></nav><nav id="pair" aria-label="对比组"></nav></header>
+<figure id="photo" style="--cut:50%"><canvas id="right" width="1920" height="1080"></canvas><div class="layer"><canvas id="left" width="1920" height="1080"></canvas></div>
+<div id="handle"></div><span class="tag" id="old"></span><span class="tag" id="new"></span>
+<input id="wipe" type="range" min="0" max="100" value="50" step=".1" aria-label="拖动分界线，向右看左图，向左看右图"></figure>
+<div class="bar"><nav id="zooms" aria-label="放大区域"></nav><span>左右拖动比较　·　双击画面复位</span></div>
+<p id="info" aria-live="polite"></p>
+<footer><span>实机取景与像素改编　小dot / 292991029　·　完整版角色设计参考 <a href="https://www.pixiv.net/users/18604994">ZipZipPipe</a>，DeepSeek 原设 <a href="https://b23.tv/Kn7yvnF">上善无形</a>，女仆造型 <a href="https://www.bilibili.com/video/BV1tE9XBbErS/">ZipZipPipe</a>，相关改编沿用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>。</span>
+<a href="https://github.com/292991029/YuntingIsland">项目与各项许可 ↗</a></footer>
+<script>
+const fields={"before-day":"before-day.png","before-dusk":"before-dusk.png","before-night":"before-night.png","after-day":"after-day.png","after-dusk":"after-dusk.png","after-night":"after-night.png","dots-day":"dots-day.png","dots-dusk":"dots-dusk.png","dots-night":"dots-night.png"}, $=id=>document.getElementById(id);
+const clock=['day','dusk','night'],groups=[['before','after'],['after','dots']];
+const scenes={before:'打磨前',after:'完整版',dots:'小圆邻居'};
+const crops=[
+ ['全岛',0,0,1920,'西岸收成了阶梯。沿着亮起来的路往上看，钟盘与屋顶之间多了一段天空。'],
+ ['西岸风标',386,286,800,'原先剪影最直的地方，多了支梁、风标和一盏小灯。岩壁与树丛也在同一条新岸线上。'],
+ ['天空钟盘',1140,0,768,'看鲸尾上方的空隙。大钟与月亮分开，指针按岛上的时分走动。'],
+ ['篝火与屋门',640,495,512,'选黄昏看篝火。两侧座位收进来，脸和发梢朝火的一侧亮了一格。'],
+ ['崖下旧街',535,656,704,'沿着吊臂找到齿轮。老铺退进了冷色的阴影里，琴弦和灯笼还亮着。'],
+ ['红灯笼桥',987,163,432,'灯笼随桥栏出现，水面暖色倒影随河道变窄，遇到沙洲会断开。'],
+ ['水雾与缆车',940,724,544,'瀑布落进四簇像素水雾，云层与缆车之间保留暗色的空隙。']
+];
+let tick=1,mode=0,zoom=0,serial=0;
+const cache={};
+function prepare(key){
+ if(!cache[key]){const img=new Image();img.src=fields[key];cache[key]=img.decode().then(()=>img)}
+ return cache[key]
+}
+function buttons(id,names,act){
+ names.forEach((title,i)=>{let b=document.createElement('button');b.textContent=title;b.onclick=()=>{act(i);draw()};$(id).appendChild(b)})
+}
+buttons('when',['白天 13:16','黄昏 19:04','深夜 21:48'],i=>tick=i);
+buttons('pair',['本轮前后','两版对照'],i=>mode=i);
+buttons('zooms',crops.map(a=>a[0]),i=>{zoom=i;if(i===3||i===5)tick=1});
+const wipe=$('wipe');
+function split(){const v=+wipe.value;$('photo').style.setProperty('--cut',v+'%');$('old').hidden=v<11;$('new').hidden=v>89}
+wipe.oninput=split;wipe.ondblclick=()=>{wipe.value=50;zoom=0;split();draw()};
+async function draw(){
+ const mine=++serial,[a,b]=groups[mode],[,x,y,w,note]=crops[zoom];
+ for(const [id,sel] of Object.entries({when:tick,pair:mode,zooms:zoom}))Array.from($(id).children).forEach((e,i)=>e.setAttribute('aria-selected',sel===i));
+ const imgs=await Promise.all([a,b].map(s=>prepare(s+'-'+clock[tick])));
+ if(mine!==serial)return;
+ for(const [j,id] of ['left','right'].entries()){const g=$(id).getContext('2d');g.imageSmoothingEnabled=false;g.drawImage(imgs[j],x,y,w,w*9/16,0,0,1920,1080)}
+ $('old').textContent=scenes[a];$('new').textContent=mode?scenes[b]:'打磨后';$('info').textContent=mode?'同一座岛的两套住户。完整版里是 13 位 AI 娘，小圆邻居里是 13 只戴职业帽的屋主。伙伴、七位信使和过桥路线都保留了。':note;
+ document.body.dataset.ready=String(mine)
+}
+draw();
+</script></html>

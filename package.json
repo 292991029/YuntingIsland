@@ -1,0 +1,23 @@
+{
+  "name": "yunting-island",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Two offline pixel-art islands for Wallpaper Engine",
+  "license": "SEE LICENSE IN NOTICE.md",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "build": "node scripts/build.cjs",
+    "test": "node scripts/check-art.cjs && node yunting/friends/audit.cjs",
+    "test:full": "node scripts/check-art.cjs && node yunting/friends/audit.cjs full",
+    "test:browser": "node yunting/friends/cast.cjs && node yunting/friends/cast.cjs dots && node yunting/friends/actions.cjs && node yunting/friends/parity.cjs && node yunting/friends/parity.cjs dots",
+    "release:local": "node yunting/friends/release.cjs && node yunting/dots/release.cjs && node scripts/distribute.cjs",
+    "preview:film": "node yunting/friends/film.cjs"
+  },
+  "devDependencies": {
+    "jszip": "3.10.1",
+    "playwright": "1.62.1",
+    "sharp": "0.35.5"
+  }
+}

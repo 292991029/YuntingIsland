@@ -1,0 +1,73 @@
+/* 试映按钮只存在于可操作的网页。桌面项目不注册按键。 */
+#toolbar{gap:2px}
+#toolbar button{padding-inline:clamp(7px,.6vw,14px)}
+@media(max-width:360px){#toolbar button{padding-inline:5px}#toolbar #outing{padding-left:6px}#toolbar #outing i{display:none}}
+#toolbar #outing{gap:.65em;padding-left:.8em}
+#outing i{width:6px;height:6px;background:#f4c88d;box-shadow:-3px -3px #f4c88d,3px -3px #f4c88d;transform:rotate(-45deg);margin-left:4px}
+#review.tour{display:grid;grid-template-columns:1fr auto auto auto auto;align-items:center;width:clamp(266px,20.8vw,440px);bottom:4.2vh;gap:2px;padding:5px}
+#review.tour #exit{justify-content:flex-start}
+#review.tour #step{white-space:nowrap;text-align:center}
+#scrub{grid-column:1/-1;display:grid;grid-template-columns:3fr 2fr;gap:8px;padding:5px 5px 2px}
+#scrub select{color:#e2e7f3;width:100%;min-width:0;font-size:inherit;padding:4px .58em;border:1px solid #c9dfff25;border-radius:6px;background-color:#18233d}
+#progress{grid-column:1/-1;margin:0;accent-color:#e6b87e;height:13px;width:100%}
+#visit .group:first-of-type button{color:var(--gold)}
+#postmarks img{height:clamp(42px,3.35vw,91px);object-fit:contain}
+@media (max-height:920px){
+ body:has(#review.tour:not([hidden])) #closeup:not([hidden])+#story{bottom:22vh}
+ #review.tour{bottom:2.9vh;font-size:13px}
+ #review.tour button{padding-block:6px}
+}
+@media(max-height:700px){
+ #review.tour{bottom:10px}
+ body:has(#review.tour:not([hidden])) #postmarks{display:none}
+ body:has(#review.tour:not([hidden])) #story{bottom:23vh}
+}
+@media(max-aspect-ratio:7/5){
+ #review.tour{width:min(330px,calc(100vw - var(--gutter) * 2))}
+}
+@media(max-height:460px){
+ #review.tour{display:flex;flex-wrap:wrap;width:min(600px,calc(100vw - var(--gutter) * 2));justify-content:space-between}
+ #scrub{display:flex;align-items:center;max-width:56%;gap:3px;padding:1px}
+ #progress{max-width:10vw}
+ #review.tour #step{display:none}
+}
+/* 将说明固定在取景框下，换行时不会把前面的标题挤上去。 */
+@media(min-aspect-ratio:123/100) and (min-height:535px){
+ .near #closeup{top:16.5vh}
+ .near:not(.bare):not(.reading) #closeup:not([hidden]){display:block}
+ .near #closeup:not([hidden])+#story{top:calc(16.5vh + var(--lensH) + 5.8vh);bottom:auto}
+ .near:not(.right):not(.centered) #story{right:auto}
+ .near.right #story{left:auto}
+ .near #detail{max-width:20em}
+ .near #story{width:min(22.6vw,560px)}
+ .near #postmarks{margin:.52em 0}
+ .near #detail{padding-top:.38em}
+ .near #badge{display:flex;top:6.7vh}
+ .near.reading #badge,.near.bare #badge{display:none}
+}
+@media(min-aspect-ratio:123/100) and (max-height:810px) and (min-height:535px){
+ .near #closeup{top:13.6vh}
+ .near #closeup:not([hidden])+#story{top:calc(13.6vh + var(--lensH) + 5vh)}
+ .near #badge{top:4.7vh}
+ .near #story #detail{font-size:13px;line-height:1.45}
+ .near #closeup:not([hidden])+#story h2{font-size:clamp(18px,1.7vw,26px)}
+ .near #story{width:max(22.7vw,217px)}
+ .near #postmarks{margin:.34em 0}
+}
+@media(max-aspect-ratio:12299/10000) and (min-height:700px){
+ .near:not(.bare):not(.reading) #closeup:not([hidden]){display:block;left:var(--gutter);right:auto;top:4.6vh}
+ .near #closeup:not([hidden])+#story{top:6vh;left:calc(var(--gutter) + 228px);right:var(--gutter);width:auto}
+ .near #story #detail{font-size:14px;max-width:28em}
+}
+@media(max-aspect-ratio:12299/10000) and (max-width:540px) and (min-height:700px){
+ .near #closeup:not([hidden])+#story{top:2.8vh;left:var(--gutter)}
+ .near:not(.bare):not(.reading) #closeup:not([hidden]){top:max(123px,15vh)}
+ .near #story #detail{font-size:12px}
+}
+@media(min-aspect-ratio:123/100) and (max-height:650px) and (min-height:535px){
+ .near #postmarks{display:none}
+ .near #closeup{top:10vh}
+ .near #closeup:not([hidden])+#story{top:calc(10vh + var(--lensH) + 5vh)}
+ .near #badge{top:2vh}
+}
+@media(max-height:460px){#scrub #cast{min-width:104px}#scrub #kind{min-width:66px}}

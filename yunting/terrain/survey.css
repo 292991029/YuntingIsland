@@ -1,0 +1,83 @@
+/* 河谷观察册在宽屏留出左侧空地，窄屏把时间尺放在下方。 */
+#basin svg{width:19px;height:18px}
+.basinMode{--desk:clamp(276px,22vw,472px);--gutter:clamp(20px,4.4vw,118px);--map:clamp(168px,22.8vh,352px)}
+.basinMode #story,.basinMode #review,.basinMode #badge{left:var(--gutter);right:auto;width:var(--desk)}
+.basinMode #badge{top:5vh;display:flex}
+.basinMode #story{top:13.5vh;bottom:auto;filter:drop-shadow(0 1px 10px #07162e7d)}
+.basinMode #story h2{font-size:clamp(22px,1.86vw,49px);margin-top:.26em}
+.basinMode #detail{min-height:4.8em;padding-top:.36em;font-size:clamp(13px,1vw,21px);line-height:1.62;color:#e0e6ee}
+.basinMode #review{display:grid;grid-template-columns:1fr auto auto auto auto;padding:.5em;gap:2px;bottom:5vh;background:linear-gradient(125deg,#101e3ecf,#11182da6);border:1px solid #bcd5f734;border-radius:14px;box-shadow:0 10px 52px #06162c38;font-size:clamp(12px,.9vw,18px)}
+.basinMode #review button{padding:.54em .74em}
+.basinMode #review #exit{justify-content:flex-start}
+.basinMode #review #step{white-space:nowrap;text-align:center;padding-inline:.36em .5em;font-variant-numeric:tabular-nums}
+#mapCard{margin-top:1.1vh;max-width:96%;color:#cad7e6;font-size:clamp(12px,.9vw,18px)}
+#chart{position:static;width:var(--map);max-width:92%;height:auto;image-rendering:auto;filter:drop-shadow(0 4px 10px #1220394d)}
+#legend,.measure{display:flex;align-items:center;gap:1.24em;min-height:1.98em}
+#legend{font-size:.94em;padding-block:.6em .85em;color:#dde5f2}
+#legend span{display:flex;align-items:center;gap:.48em}
+#legend span:before{content:'';width:.55em;height:.55em;background:#f89566}
+#legend span:nth-child(2):before{background:#75deed;border-radius:50%}
+#legend #goldKey:before{width:1.3em;height:0;border-top:2px dashed #efbe81;background:none}
+.measure{justify-content:space-between;border-top:1px solid #adc9ed3a;width:min(100%,17em);line-height:2.22}
+.measure b{color:var(--paper);font-weight:500;font-variant-numeric:tabular-nums}
+#farms,#gallery{grid-column:1/-1;display:grid;gap:.58em;padding:.45em .35em .15em}
+#selectors{display:grid;grid-template-columns:1fr 2.1em 1fr;align-items:end}
+#selectors label{font-size:.94em;color:#bdc8df;min-width:0}
+#selectors select{color:var(--paper);display:block;width:100%;min-width:0;background-color:#1d2b49;border:1px solid #abbfde30;padding:.35em .35em;border-radius:6px;margin-top:.28em;font-size:1.03em}
+#selectors #swap{padding:.2em;color:var(--gold);font-size:1.33em}
+#stops{display:flex;justify-content:space-between;border-top:1px solid #b5c9ec28;padding-top:.52em}
+#review #stops button{padding:.12em 0;font-size:.91em;background:none;color:#bfcbde}
+#review #stops .active,#review #stops button:hover{color:var(--gold)}
+#days{width:100%;margin:.1em 0 .45em;accent-color:#edbe7a;appearance:none;background:linear-gradient(to right,#edbe7a 0 var(--at),#43536f var(--at) 100%);height:4px;border-radius:2px}
+#days::-webkit-slider-thumb{appearance:none;background:#ffdeb2;width:12px;height:12px;border-radius:7px;box-shadow:0 0 0 3px #edbe7a24}
+#review #sameDay,#review #growView{width:100%;background:#ffeabb12;border:1px solid #f2ce9f24;color:var(--gold);padding:.48em}
+#forms{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+#forms button{background:#abcdf214;color:#cee0ed;font-size:.96em}
+#forms button[aria-pressed=true]{color:var(--paper);background:#dfa35f2b;border-color:#e3b06d80}
+#forms button:last-child{grid-column:3/-1}
+.bare.basinMode #review,.bare.basinMode #badge{display:none}
+@media(max-height:850px){
+ .basinMode #badge{top:3.6vh}
+ .basinMode #story{top:11.8vh}
+ .basinMode #review{bottom:3.2vh}
+ .basinMode #detail{min-height:3.8em}
+ .basinMode{--map:clamp(134px,21vh,180px)}
+ #mapCard{margin-top:1vh}
+ #legend{padding-block:.45em}
+}
+@media(max-height:680px){
+ .basinMode #badge{display:none}
+ .basinMode #story{top:5vh}
+ .basinMode #review{bottom:3vh;font-size:12px}
+ #mapCard .measure{display:inline-flex;gap:.5em;margin-inline-end:1em;width:auto;font-size:11px;border:none}
+ #chart{width:132px}
+}
+@media(max-aspect-ratio:123/100){
+ .basinMode{--desk:min(425px,calc(100vw - 36px))}
+ .basinMode #review{bottom:2.6vh;left:50%;transform:translateX(-50%);font-size:13px}
+ .basinMode #badge,#mapCard{display:none}
+ .basinMode #story{left:6vw;top:4.5vh;right:6vw;width:auto}
+ .basinMode #story h2{font-size:clamp(19px,2.9vw,27px)}
+ .basinMode #detail{max-width:33em;font-size:13px;min-height:0}
+}
+@media(max-height:585px),(max-aspect-ratio:123/100) and (max-height:725px){
+ .basinMode #mapCard,.basinMode #badge,.basinMode .dateline{display:none}
+ .basinMode #story{top:2vh}
+ .basinMode #detail{font-size:12px}
+ .basinMode #review{bottom:2vh;font-size:11px}
+ #farms,#gallery{padding-top:0;gap:.42em}
+}
+@media(max-width:510px){
+ #toolbar button{padding-inline:5px}
+ #toolbar svg:not(#hide svg),#toolbar #outing i,#toolbar #second{display:none}
+ #toolbar #outing{padding-left:5px}
+}
+@media(max-height:415px){
+ .basinMode #story h2{font-size:16px}
+ .basinMode #detail{font-size:11px}
+ .basinMode #review{padding:.3em}
+ .basinMode #review button{padding:.28em .53em}
+ #review #sameDay,#review #growView{padding:.25em}
+ #selectors label{font-size:10px}
+ #selectors select{padding:.15em}
+}

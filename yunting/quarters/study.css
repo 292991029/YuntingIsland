@@ -1,0 +1,153 @@
+#wards i{background:#f5b661;box-shadow:5px 1px #7ad7cf,0 5px #de8080,5px 6px #f6c779;width:4px;height:4px;margin:-5px 6px 0 0}
+#wardTint{z-index:2}
+.bare #wardTint{display:none}
+#wardInfo{pointer-events:auto;max-width:100%;padding-top:1.1vh;font-size:clamp(12px,.94vw,19px)}
+#lensBox{width:min(100%,36vh);border-radius:9px;background:linear-gradient(110deg,#0b1634c2,#1425429c);border:1px solid #c9dbee32;padding:4px;overflow:hidden;box-shadow:0 7px 27px #060b1b36}
+#wardLens{border-radius:5px;position:static;width:100%;height:auto}
+#lensView{position:relative}
+#paneReel{position:absolute;inset:3.5% 2%;display:grid;grid-template-columns:14% 14%;grid-template-rows:repeat(4,minmax(0,1fr));grid-auto-flow:column;justify-content:space-between;row-gap:3%;pointer-events:none}
+#paneReel button{display:flex;align-items:center;justify-content:center;background:#0d1e3cde;border-color:#c9deff57;border-radius:4px;padding:0;pointer-events:auto}
+#paneReel button:disabled{pointer-events:none;opacity:.65}
+#paneReel button:hover,#paneReel button:focus-visible{background:#294562;border-color:var(--gold)}
+#paneReel canvas{position:static;height:100%;width:auto;max-width:100%}
+#wardCap{display:flex;align-items:center;justify-content:space-between;padding:.43em .57em .23em;gap:.64em}
+#landmark{font-weight:600;color:var(--paper)}
+#lensPlace{color:#c4d5e4;font-size:.93em}
+#wardNames{width:min(100%,36vh);display:grid;margin-top:1.4vh}
+#wardNames button{display:grid;grid-template-columns:1fr auto auto;gap:1em;justify-items:start;border:0;border-top:1px solid #d1d4f125;border-radius:0;padding:.45em .3em .48em 0;line-height:1.35;background:none;align-items:center;text-shadow:0 1px 5px #09162d90}
+#wardNames button b{font-weight:600;color:#f3f0e0;display:inline-flex;align-items:center;gap:.66em}
+#wardNames b:before{content:"";width:.64em;height:.64em;display:inline-block;background:var(--tag);border-radius:1px}
+#wardNames button[aria-pressed=true],#wardNames button:hover{background:linear-gradient(90deg,#accbfe04,#accbfe1f);color:var(--paper)}
+#wardNames button[aria-pressed=true] b,#wardNames button:hover b{color:var(--tag)}
+#wardNames span{color:#c6d9e5;min-width:5.5em;text-align:right;justify-self:end}
+#wardNames small{color:#fff0d4;min-width:4.3em;text-align:right;font-size:.92em;font-variant-numeric:tabular-nums}
+#wardNames.busy{grid-template-columns:repeat(2,1fr);gap:0 10px}
+#wardNames.busy button{grid-template-columns:1fr auto;gap:0;padding-block:.27em}
+#wardNames.busy span{display:none}
+#wardNames.busy small{min-width:auto}
+#wardHelp{font-size:.86em;color:#bfd0df;line-height:1.6;padding-top:.53em}
+#wardControls{grid-column:1/-1;padding:.6em .38em .35em;display:grid;gap:.73em;border-top:1px solid #d5ebff21}
+#wardTrack{position:relative;display:flex;align-items:start}
+#wardTicks{position:absolute;inset:0 6px;pointer-events:none}
+#wardTicks i{position:absolute;width:2px;height:4px;top:7px;background:#70dad4;transform:translateX(-1px)}
+#wardSlider{width:100%;margin:0 0 .5em;accent-color:var(--gold);height:4px;border-radius:2px;appearance:none;background:linear-gradient(to right,#f0c27e 0 var(--at),#485c80 var(--at) 100%)}
+#wardSlider::-webkit-slider-thumb{appearance:none;width:12px;height:12px;border-radius:50%;background:#ffdcaa;box-shadow:0 0 0 3px #e8c5941c}
+#wardDays{display:flex;align-items:center;justify-content:space-between}
+#review #wardDays button{font-size:.93em;color:#bacde4;padding:.1em 0;background:none}
+#wardDays button:hover,#wardDays .hit{color:var(--gold)!important}
+.wardClock,.wardPair{display:grid;gap:.4em}
+.wardPair{grid-template-columns:1fr auto}
+.wardClock{grid-template-columns:1fr 1fr 1fr auto}
+.wardClock:has(#delivery[hidden]){grid-template-columns:1fr 1fr 1fr}
+#review #wardControls .wardClock button{padding:.47em .4em;color:#c9d8ea;background:#c6deff0c}
+#review #wardControls .wardClock button[aria-pressed=true]{color:#f9ddae;border:1px solid #e6b87540;background:#f6c06722}
+#review #wardControls #delivery,#review #wardControls #wardEdit{background:#84ceca12;color:#9ee5df;padding:.42em .58em}
+#wardCase,#weekGrid select,#wardReplay{border:1px solid #bbd7fa32;background:#1d2e48;width:100%;min-width:0;color:var(--paper);padding:.43em .55em}
+#wardDiary .wardPair{margin:.8em 0;font-size:.94em}
+#wardDiary h3{font-size:1.09em;line-height:1.68}
+#wardCase option{background:#152640}
+#weekDialog{padding:1.4em 1.7em 1.6em;border-radius:18px;width:min(90vw,560px);max-height:92vh;background:linear-gradient(145deg,#192e4d,#0c172e);box-shadow:0 22px 90px #080d20a0;border:1px solid #b2cce841;line-height:1.65;color:var(--paper)}
+#weekDialog::backdrop{background:#050e25a0}
+#weekDialog h2{font-size:1.65em;margin:.3em 0}
+#weekDialog p{font-size:.92em;color:#c9d7e9}
+#weekExpand{padding:.38em .66em;margin-top:.62em;color:#9ee5df;font-size:.91em}
+#weekIndex{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;margin:1em 0 .4em}
+#weekIndex button{display:grid;gap:.28em;text-align:center;min-width:0;color:#d4dfef;padding:.32em 2px;font-size:.92em;border-radius:5px}
+#weekIndex button[aria-pressed=true]{color:#ffe9ba;background:#f8c48321;border-color:#ebca92a8}
+#weekIndex button span{display:grid;gap:1px;grid-template-columns:repeat(7,1fr)}
+#weekIndex i{height:4px;background:#c0d7ed24}
+#weekIndex i.model{background:#87e5df}
+#weekDialog #weekDates{color:#9ee5df}
+.weekTop,.weekEnd{display:flex;align-items:center;justify-content:space-between;color:var(--gold)}
+#weekClose{font-size:21px;padding:.14em .52em}
+#weekGrid{margin:.9em 0 1.1em;display:grid;grid-template-columns:1.6em repeat(4,minmax(0,1fr));gap:.45em;align-items:center;text-align:center;font-size:.96em;color:#bed1de}
+#weekGrid select{font-size:.96em;padding:.35em .32em;border-radius:6px;color:#dde9ed}
+.weekEnd{margin-top:1.35em}
+#weekTry{background:#ffe1ae;color:#14223c;font-weight:600;padding-inline:1.4em}
+.wardMode #detail{min-height:5.25em}
+.wardMode #story{filter:none}
+.wardMode .dateline{gap:.6em;justify-content:space-between;letter-spacing:0}
+.wardMode #headline{line-height:1.31}
+.wardMode #review{bottom:4.4vh}
+.wardMode #badge{top:4.2vh}
+.wardMode #story{top:12vh}
+.wardMode:not(.bare) #story:before{content:"";position:absolute;z-index:-1;inset:-8vh -10vw -6vh -16vw;background:radial-gradient(ellipse at center,#0a193385,transparent 70%)}
+/* 超宽屏的可用高度与宽度不再同步。保留放大镜，并让最拥挤的四行也避开时间轴。 */
+@media(min-aspect-ratio:1231/1000) and (min-height:481px){
+ .wardMode{--desk:clamp(276px,min(22vw,41vh),472px)}
+ .wardMode #story h2{font-size:clamp(21px,min(1.86vw,3.18vh),49px)}
+ .wardMode #detail{font-size:clamp(13px,min(1vw,1.72vh),21px)}
+ .wardMode .dateline{font-size:clamp(11px,min(.85vw,1.51vh),18px)}
+ .wardMode #review{font-size:clamp(12px,min(.9vw,1.54vh),18px)}
+ .wardMode #badge strong{font-size:clamp(18px,min(1.4vw,2.46vh),35px)}
+ .wardMode #badge small{font-size:clamp(12px,min(.8vw,1.44vh),18px)}
+ #wardInfo{font-size:clamp(12px,min(.94vw,1.61vh),19px)}
+ #lensBox{width:min(100%,35vh)}
+}
+@media(max-height:850px){
+ #lensBox,#wardNames{width:min(100%,34vh)}
+ #wardHelp{padding-top:.24em}
+ #wardInfo{padding-top:.3em}
+ .wardMode #review{bottom:3.1vh}
+ .wardMode #story{top:10vh}
+}
+@media(max-height:745px){
+ #wardHelp{display:none}
+ #lensBox{width:min(100%,30vh)}
+ #wardNames{width:100%;margin-top:1vh}
+ #wardNames button{padding:.37em .22em .37em 0}
+ .wardMode #review{bottom:2.4vh}
+ .wardMode #story{top:9vh}
+ #wardControls{gap:.57em}
+ .wardMode #badge{top:2.4vh}
+}
+@media(max-height:665px){
+ .wardMode #story{top:3vh}
+ .wardMode #badge{display:none}
+ #lensBox{width:190px}
+ #wardNames{font-size:11px}
+ #wardNames button{padding:.29em 0}
+}
+@media(max-height:580px){
+ #lensBox,.wardMode #badge{display:none}
+ .wardMode #review{bottom:2vh}
+}
+@media(max-aspect-ratio:123/100){
+ .wardMode #story{top:3.7vh}
+ .wardMode #badge,#lensBox,#wardHelp{display:none}
+ .wardMode #review{bottom:2.6vh}
+ .wardMode #detail{min-height:0}
+ .wardMode #wardInfo{padding:0}
+ .wardMode #wardNames{display:flex;gap:.1em .85em;flex-wrap:wrap;width:100%;margin:6px 0 0;max-height:5em;overflow-y:auto}
+ #wardNames button{display:flex;gap:.28em;align-items:center;border:0;padding:.3em 0}
+ #wardNames button span{display:none}
+ #wardNames small{min-width:auto}
+ #wardNames small i{display:none}
+}
+@media(max-width:620px){
+ #toolbar #basin svg,#toolbar #second{display:none}
+ #toolbar button{padding-inline:5px}
+ #weekDialog{padding:1em;width:96vw}
+ #weekGrid{font-size:.9em;gap:.27em;grid-template-columns:1.3em repeat(4,minmax(0,1fr))}
+ #weekIndex{grid-template-columns:repeat(6,1fr)}
+ #weekGrid select{padding:.43em .12em}
+}
+@media(max-width:410px){
+ #toolbar #wards i,#toolbar #outing i,#toolbar #menu svg{display:none}
+ .wardMode #review{font-size:12px;--desk:min(360px,calc(100vw - 24px))}
+ #wardNames{font-size:11px}
+}
+@media(max-height:480px){
+ .wardMode #wardInfo,.wardMode #detail,.wardMode #badge{display:none}
+ #wardControls{gap:.36em;font-size:11px}
+ .wardMode #review{padding:.3em}
+ .wardMode #review button{padding:.24em .56em}
+}
+@media(max-height:600px) and (max-aspect-ratio:123/100){.wardMode #wardInfo{display:none}}
+@media(min-aspect-ratio:124/100) and (min-height:364px) and (max-height:480px){
+ .wardMode #detail{display:block;min-height:0}
+ .wardMode #wardInfo{display:block}
+ .wardMode #wardNames{max-height:24vh;overflow-y:auto}
+ .wardMode #wardNames button{padding:.18em 0}
+}
+@media(prefers-reduced-motion:reduce){.wardMode *{transition:none!important}}

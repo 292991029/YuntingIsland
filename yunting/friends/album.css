@@ -1,0 +1,70 @@
+#toolbar #friends{color:var(--gold)}
+body.friendMode{--gutter:clamp(22px,4.2vw,112px);--reading:clamp(264px,22.2vw,480px);--ft:clamp(12px,min(.98vw,1.79vh),21px)}
+.friendMode #badge{left:var(--gutter);top:5.8vh;right:auto}
+.friendMode #story{width:var(--reading);left:var(--gutter);right:auto;top:15.4vh;bottom:auto;text-align:left;filter:none}
+.friendMode #story h2{font-size:clamp(20px,min(2.02vw,3.75vh),44px);letter-spacing:.04em;line-height:1.32;margin:.47em 0 .16em;text-wrap:balance}
+.friendMode #detail{color:#e7ebf6;font-size:var(--ft);min-height:3.75em;padding-top:.34em;line-height:1.62}
+#friendsPanel{pointer-events:auto;font-size:var(--ft)}
+#friendPhoto{border:1px solid #b7cbe05c;border-radius:9px;overflow:hidden;background:#101733;box-shadow:0 4px 20px #06112145}
+#friendLens{display:block;position:static;width:100%;height:auto;pointer-events:auto;image-rendering:pixelated}
+#friendCast{color:#ffe1ab;font-size:.98em;font-weight:500;line-height:1.6;margin-top:.78em}
+#friendRelation{font-size:.94em;color:#d9e4ee;line-height:1.65;margin-top:.3em;min-height:3.3em;text-wrap:pretty}
+#friendTip{font-size:.88em;color:#aec9dc;line-height:1.55;margin-top:.92em}
+#friendActions{display:flex;gap:10px}
+#friendActions button{border-radius:6px;border:1px solid #e5dfcb32;font-size:.95em;padding:.45em .94em;color:var(--paper)}
+#friendActions button:first-child{color:#ffdfa8;background:#e2b06718;border-color:#eed3954a}
+#friendActions button:hover,#friendActions button:focus-visible{background:#e2b06733}
+.friendMode #review{display:grid;grid-template-columns:1fr repeat(4,auto);width:var(--reading);left:var(--gutter);bottom:5.2vh;gap:2px;font-size:clamp(12px,min(.91vw,1.7vh),19px);padding:.43em}
+.friendMode #exit{justify-content:start}
+.friendMode #step{white-space:nowrap;padding:0 .61em}
+.friendMode #review button{padding:.46em .64em}
+#friendControls{border-top:1px solid #d4e6ff24;grid-column:1/-1;display:grid;gap:.56em;padding:.35em}
+#friendTabs{display:flex;justify-content:space-between;gap:.2em}
+#friendTabs button{color:#c9d9ec;flex:1;border-radius:0;background:none;border-bottom:2px solid transparent}
+#friendTabs button[aria-pressed=true]{color:var(--gold);border-color:var(--gold);background:linear-gradient(transparent,#eac38d12)}
+#friendRow{display:grid;grid-template-columns:1fr auto;gap:.38em}
+#friendSelect{width:100%;min-width:0;text-overflow:ellipsis;color:#e0e9f9;background:#172341;border:1px solid #d0ddf126;border-radius:6px;padding:.35em .48em}
+#friendRange{width:100%;margin:0;height:1.2em;accent-color:#edc588}
+#ledger{width:min(590px,94vw);max-height:89vh;overflow:auto;margin:auto;background:linear-gradient(160deg,#1a2b4a,#0e1632 84%);color:#f8e3be;padding:1.55em 2em 2.15em;border:1px solid #cfdff64a;border-radius:18px;box-shadow:0 20px 65px #060f20a0}
+#ledger::backdrop{background:#070e25a6}
+#ledger .friendTop,#ledger .friendRow{display:flex;align-items:center;justify-content:space-between}
+#ledger .friendTop{color:#afc7e0;font-size:1em;letter-spacing:.12em}
+#ledgerClose{font-size:1.38em;padding:.04em .5em}
+#friendFaces{display:grid;grid-template-columns:repeat(13,1fr);gap:2px;margin:1.05em 0 1.4em}
+#friendFaces button{min-width:0;background:#10193377;padding:.34em 0;border-radius:6px}
+#friendFaces img{width:100%;object-fit:contain}
+#friendFaces button:hover,#friendFaces button[aria-pressed=true]{border-color:#f6c780;background:#f7bf7040}
+#ledger h2{font:600 1.6em/1.5 "Microsoft YaHei",sans-serif}
+#friendNature{color:#d9e2ec;margin:.1em 0 1.3em}
+#ledger .friendRow{color:#edc58c;border-top:1px solid #b7cfed2e;padding-top:1em;margin:1em 0 .82em}
+#ledger h3{font-size:1em;margin:0;font-weight:500}
+#ledger small{color:#a7bed6;font-size:.88em}
+#friendEdges,#friendNext{display:grid;gap:.4em;color:#f5edd7}
+#friendEdges button,#friendNext button{width:100%;text-align:left;white-space:normal;display:flex;align-items:center;gap:.76em}
+#friendEdges small{display:block;line-height:1.82}
+#friendEdges img{height:36px;width:36px}
+#friendNext button{font-size:.94em;color:#d2e6f8}
+@media(min-aspect-ratio:2/1){body.friendMode{--reading:min(25vw,36vh)}.friendMode #story{top:12vh}}
+@media(max-height:830px) and (min-aspect-ratio:123/100){
+ .friendMode #badge{top:4.1vh}.friendMode #story{top:11.4vh}.friendMode #review{bottom:3.2vh}
+ #friendCast{margin-top:.5em}#friendTip{margin-top:.48em}
+}
+@media(max-height:713px) and (min-aspect-ratio:123/100){
+ .friendMode #badge,#friendTip{display:none}.friendMode #story{top:4.5vh}#friendRelation{min-height:2.9em}
+ #friendPhoto{width:min(100%,40vh)}
+}
+@media(max-height:605px) and (min-aspect-ratio:123/100){#friendPhoto,#friendTip{display:none}.friendMode #story{top:4vh}#friendControls{gap:.25em}}
+@media(max-height:454px) and (min-aspect-ratio:123/100){#friendCast,#friendRelation,.friendMode .dateline{display:none}.friendMode #story h2{margin:0}.friendMode #detail{min-height:2.8em}}
+@media(max-aspect-ratio:123/100){
+ .friendMode #badge,#friendPhoto,#friendRelation,#friendCast{display:none}
+ .friendMode #story{width:auto;right:var(--gutter);top:4.6vh}
+ .friendMode #review{bottom:3.25vh;width:min(410px,calc(100vw - var(--gutter) * 2));left:50%;transform:translateX(-50%)}
+ .friendMode #detail{min-height:2.25em;max-width:100%}
+ .friendMode #story h2{margin:.23em 0 .1em}
+ #friendTip{margin-top:.4em}
+ #friendFaces{grid-template-columns:repeat(7,1fr)}#ledger{padding:1em 1.2em}
+}
+@media(max-width:760px){#toolbar.tools{flex-wrap:wrap}#toolbar #first,#toolbar #second{display:none}}
+@media(max-width:470px){#toolbar #basin,#toolbar #hide{display:none}#toolbar.tools{max-width:calc(100vw - 32px);gap:1px;padding:3px}#toolbar.tools button{padding:8px 6px}#friendActions{gap:6px}}
+@media(max-height:669px) and (max-aspect-ratio:123/100){.friendMode #story{top:2.45vh}#friendTip,.friendMode .dateline{display:none}.friendMode #review{bottom:2vh}}
+.friendMode.bare #review,.friendMode.bare #story,.friendMode.bare #badge{display:none}

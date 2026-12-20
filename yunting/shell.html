@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>小dot · 云汀岛十三户</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<canvas id="skyFX" aria-hidden="true"></canvas>
+<canvas id="island" aria-label="云海上的十三户与三座公共门厅"></canvas>
+<div id="closeup" hidden aria-hidden="true"><canvas id="postcard" width="192" height="160"></canvas></div>
+<section id="story" hidden aria-label="桌面来信">
+ <div class="dateline"><span id="envelope"></span><span id="when"></span></div>
+ <div id="postmarks" aria-hidden="true"><img id="a"><span></span><canvas width="24" height="24" id="gift"></canvas><span></span><img id="b"></div>
+ <h2 id="headline"></h2><p id="detail"></p>
+</section>
+<div id="ui" hidden>
+ <div id="badge"><i aria-hidden="true"></i><strong>云汀岛</strong><small id="local"></small></div>
+ <div id="toolbar" class="tools">
+  <button id="menu" title="打开岛志（M）"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor"><rect x="3" y="2.5" width="12" height="13" rx="2"/><path d="M6 3v12M8 6h5M8 9h3"/></svg>岛志</button>
+  <button id="first" title="这座岛的一件往事">六天后的回信</button>
+  <button id="second" title="另一座静置岛的往事">影戏票的花</button>
+  <button id="pause" title="暂停或继续（空格）" aria-label="暂停或继续">Ⅱ</button>
+  <button id="hide" title="隐藏文字和控制（H）" aria-label="只看壁纸"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor"><path d="M1 6V1h5m4 0h5v5m0 4v5h-5m-4 0H1v-5"/></svg></button>
+ </div>
+ <div id="review" class="tools" hidden>
+  <button id="exit">← 回到岛上</button>
+  <button id="prev" aria-label="上一幕">‹</button>
+  <button id="play" aria-label="暂停或继续回放">Ⅱ</button>
+  <button id="next" aria-label="下一幕">›</button>
+  <small id="step"></small>
+ </div>
+ <div id="hint" hidden></div>
+ <aside id="drawer" hidden aria-label="岛志">
+  <header><div><small id="moment"></small><h1>云汀岛</h1></div><button id="close" title="关闭（Esc）" aria-label="关闭岛志">×</button></header>
+  <nav><button data-tab="today" class="active">今日</button><button data-tab="family">十三户</button><button data-tab="letters">来往</button><button data-tab="settings">试养</button></nav>
+  <div id="pages">
+   <section id="today" class="page">
+    <article id="weather"></article>
+    <article id="idea"></article>
+    <article id="flowerpot"></article>
+    <article id="lamps"></article>
+    <article id="signal"></article>
+    <div id="reply" hidden><div id="starboard" aria-label="点一到六颗星"></div><div class="group"><button id="clearStars">重画</button><button id="sendStars">把星图送回去</button></div></div>
+    <article id="mini"></article>
+    <div class="group"><button id="dawn">清晨</button><button id="noon">午后</button><button id="dusk">黄昏</button><button id="night">深夜</button></div>
+   </section>
+   <section id="family" class="page" hidden><article id="visit"></article><div id="homelist"></div><article id="gates"></article></section>
+   <section id="letters" class="page" hidden>
+    <p id="ledgerhint"></p>
+    <div class="group"><button id="short">六天后的回信</button><button id="long">影戏票的花</button></div>
+    <h3>这座岛的信件</h3>
+    <div id="lettersList"></div>
+   </section>
+   <section id="settings" class="page" hidden>
+    <div class="group"><button id="compare">同一天的七座岛</button><button id="change">从书页到齿轮</button></div>
+    <div id="sim"></div>
+    <div class="group"><button id="plus">过一天</button><button id="week">过一周</button><button id="month">过四周</button></div>
+    <p id="plan"></p>
+    <details><summary>自定一周的用途</summary><p>依次为早、午、晚、夜。可以用轻编辑器或网页编程，也可以只写文章。音符表示同时配乐。</p><div id="weekplan"></div><button id="schedule">从明天使用这张周表</button></details>
+    <h3>工坊</h3><div id="worksettings"></div>
+    <h3>画面</h3><div id="visual"></div>
+    <div class="group"><button id="png">保存此刻的画面</button><button id="reset">还原构图</button></div>
+    <button id="export">把这座岛导出到 Wallpaper Engine</button>
+    <p>导出独立 ZIP，保留周表、来往和画面设置。时钟按上面的选择运行，试映的暂停状态不会带过去。</p>
+    <p>按 H 看纯画面，M 开岛志，空格暂停。只使用虚构周表，离线运行，不接入真实活动。</p>
+    <p>形象参考 ZipZipPipe。DeepSeek 原型为上善无形，女仆造型由 ZipZipPipe 设计。详见随包署名。</p>
+   </section>
+  </div>
+ </aside>
+</div>
+<div id="toast" hidden></div>
+<script>
+'use strict';
+globalThis.isWallpaper=/*MODE*/;
+globalThis.firstIsland=/*START*/;
+globalThis.preferenceList=/*OPTIONS*/;
+/*SOURCE*/
+</script>
+</body>
+</html>

@@ -1,0 +1,585 @@
+{
+  "title": "小dot · 云汀岛 · 一起去串门",
+  "type": "web",
+  "file": "index.html",
+  "preview": "preview.jpg",
+  "description": "十三位像素屋主和自家的小 dot 住在一座会变的岛上。带它散步，跟朋友逛街，或在星光下围炉聊天。用鼠标左键点点她们。跟随本地时钟，另有见面试映选项。无声，离线，只用模拟周表。角色设计参考 ZipZipPipe。DeepSeek 原型上善无形，女仆造型 ZipZipPipe，相关改编沿用 CC BY-NC-SA 4.0。逐项来源和改动说明见随包署名。",
+  "general": {
+    "supportsaudioprocessing": false,
+    "properties": {
+      "schemecolor": {
+        "order": 0,
+        "text": "ui_browse_properties_scheme_color",
+        "type": "color",
+        "value": "0.065 0.14 0.28"
+      },
+      "touch": {
+        "order": 1,
+        "type": "combo",
+        "text": "点按回应",
+        "value": "2",
+        "options": [
+          {
+            "label": "关闭",
+            "value": "0"
+          },
+          {
+            "label": "只回应被点到的角色",
+            "value": "1"
+          },
+          {
+            "label": "带上身边的伙伴",
+            "value": "2"
+          }
+        ]
+      },
+      "friends": {
+        "order": 2,
+        "type": "combo",
+        "text": "街坊见面",
+        "value": "2",
+        "options": [
+          {
+            "label": "仅保留原来的门前活动",
+            "value": "0"
+          },
+          {
+            "label": "偶尔串门和小聚",
+            "value": "1"
+          },
+          {
+            "label": "日常来往",
+            "value": "2"
+          },
+          {
+            "label": "常带小 dot 出门",
+            "value": "3"
+          }
+        ]
+      },
+      "speech": {
+        "order": 3,
+        "type": "combo",
+        "text": "聊天气泡",
+        "value": "1",
+        "options": [
+          {
+            "label": "关闭",
+            "value": "0"
+          },
+          {
+            "label": "小图案",
+            "value": "1"
+          },
+          {
+            "label": "中文短句",
+            "value": "2"
+          }
+        ]
+      },
+      "showcase": {
+        "order": 4,
+        "type": "combo",
+        "text": "见面试映",
+        "value": "0",
+        "options": [
+          {
+            "label": "关闭 · 跟随岛上时间",
+            "value": "0"
+          },
+          {
+            "label": "轮换小聚、串门和散步",
+            "value": "1"
+          },
+          {
+            "label": "先看围坐小聚",
+            "value": "2"
+          },
+          {
+            "label": "先看串门",
+            "value": "3"
+          },
+          {
+            "label": "先看结伴和遛弯",
+            "value": "4"
+          }
+        ]
+      },
+      "anchor": {
+        "text": "构图",
+        "order": 5,
+        "type": "combo",
+        "value": "0",
+        "options": [
+          {
+            "label": "图标留在左边",
+            "value": "0"
+          },
+          {
+            "label": "小岛居中",
+            "value": "1"
+          },
+          {
+            "label": "图标留在右边",
+            "value": "2"
+          }
+        ]
+      },
+      "size": {
+        "text": "小岛大小（%）",
+        "order": 6,
+        "type": "slider",
+        "value": 100,
+        "min": 55,
+        "max": 107,
+        "precision": 0
+      },
+      "offset": {
+        "text": "水平偏移（%）",
+        "order": 7,
+        "type": "slider",
+        "value": 0,
+        "min": -25,
+        "max": 25,
+        "precision": 0
+      },
+      "motion": {
+        "text": "环境动作",
+        "order": 8,
+        "type": "combo",
+        "value": "1",
+        "options": [
+          {
+            "label": "静帧换班",
+            "value": "0"
+          },
+          {
+            "label": "轻柔",
+            "value": "1"
+          },
+          {
+            "label": "慢一点",
+            "value": "2"
+          }
+        ]
+      },
+      "outings": {
+        "order": 9,
+        "type": "combo",
+        "text": "屋主出门",
+        "value": "2",
+        "options": [
+          {
+            "value": "0",
+            "label": "只看小dot"
+          },
+          {
+            "value": "1",
+            "label": "少出门"
+          },
+          {
+            "value": "2",
+            "label": "按作息出门"
+          }
+        ]
+      },
+      "dim": {
+        "text": "压暗（%）",
+        "order": 10,
+        "type": "slider",
+        "value": 8,
+        "min": 0,
+        "max": 46,
+        "precision": 0
+      },
+      "light": {
+        "text": "光照",
+        "order": 11,
+        "type": "combo",
+        "value": "0",
+        "options": [
+          {
+            "label": "跟着岛上时间",
+            "value": "0"
+          },
+          {
+            "label": "白昼",
+            "value": "1"
+          },
+          {
+            "label": "星夜",
+            "value": "2"
+          }
+        ]
+      },
+      "caption": {
+        "text": "桌面来信",
+        "order": 12,
+        "type": "combo",
+        "value": "0",
+        "options": [
+          {
+            "label": "只留画面",
+            "value": "0"
+          },
+          {
+            "label": "保留最近一封信",
+            "value": "1"
+          },
+          {
+            "label": "看看眼下在做什么",
+            "value": "2"
+          },
+          {
+            "label": "这几天的新发明",
+            "value": "3"
+          },
+          {
+            "label": "门前特写与来信",
+            "value": "4"
+          }
+        ]
+      },
+      "twins": {
+        "text": "崖下双窗 · 不用文字",
+        "order": 13,
+        "type": "combo",
+        "value": "1",
+        "options": [
+          {
+            "label": "收起",
+            "value": "0"
+          },
+          {
+            "label": "最近的回礼",
+            "value": "1"
+          },
+          {
+            "label": "最新来往",
+            "value": "2"
+          },
+          {
+            "label": "只看卷卷 · ChatGPT",
+            "value": "3"
+          },
+          {
+            "label": "只看小橘 · Claude",
+            "value": "4"
+          },
+          {
+            "label": "只看星糖 · Gemini",
+            "value": "5"
+          },
+          {
+            "label": "只看泡泡 · DeepSeek",
+            "value": "6"
+          },
+          {
+            "label": "只看斧斧 · Grok",
+            "value": "7"
+          },
+          {
+            "label": "只看弯弯 · Kimi",
+            "value": "8"
+          },
+          {
+            "label": "只看墨粒 · GLM",
+            "value": "9"
+          },
+          {
+            "label": "只看团扇 · Qwen",
+            "value": "10"
+          },
+          {
+            "label": "只看咔嚓 · Seedance",
+            "value": "11"
+          },
+          {
+            "label": "只看麦尖 · Mistral",
+            "value": "12"
+          },
+          {
+            "label": "只看棉团 · Llama",
+            "value": "13"
+          },
+          {
+            "label": "只看小螺 · MiniMax",
+            "value": "14"
+          },
+          {
+            "label": "只看小算 · Hunyuan",
+            "value": "15"
+          }
+        ]
+      },
+      "pace": {
+        "text": "时间",
+        "order": 14,
+        "type": "combo",
+        "value": "0",
+        "options": [
+          {
+            "label": "跟随本地时钟",
+            "value": "0"
+          },
+          {
+            "label": "六倍走时",
+            "value": "1"
+          },
+          {
+            "label": "一倍走时",
+            "value": "2"
+          },
+          {
+            "label": "每小时看一段 · 192 秒一天",
+            "value": "3"
+          },
+          {
+            "label": "同一时刻看每天",
+            "value": "4"
+          },
+          {
+            "label": "定在这一刻",
+            "value": "5"
+          }
+        ]
+      },
+      "length": {
+        "text": "同刻试养每一天的秒数",
+        "order": 15,
+        "type": "slider",
+        "value": 12,
+        "min": 6,
+        "max": 90,
+        "precision": 0
+      },
+      "offline": {
+        "order": 16,
+        "type": "bool",
+        "text": "按本地日期补算离开的日子",
+        "value": true
+      },
+      "habit": {
+        "text": "模拟习惯 · 次日起改变",
+        "order": 17,
+        "type": "combo",
+        "value": "14",
+        "options": [
+          {
+            "label": "下班去夜市",
+            "value": "12"
+          },
+          {
+            "label": "把昼夜对调",
+            "value": "13"
+          },
+          {
+            "label": "昼写夜游 · 无建模",
+            "value": "14"
+          },
+          {
+            "label": "书页与晚潮",
+            "value": "15"
+          },
+          {
+            "label": "配乐的画室",
+            "value": "16"
+          },
+          {
+            "label": "周末码头",
+            "value": "17"
+          },
+          {
+            "label": "只在周六建模",
+            "value": "18"
+          },
+          {
+            "label": "每八天换一种",
+            "value": "-1"
+          },
+          {
+            "label": "建模与配乐",
+            "value": "0"
+          },
+          {
+            "label": "纯文本写作",
+            "value": "1"
+          },
+          {
+            "label": "IDE 编程",
+            "value": "2"
+          },
+          {
+            "label": "轻编辑器编程",
+            "value": "3"
+          },
+          {
+            "label": "网页查阅",
+            "value": "4"
+          },
+          {
+            "label": "游戏与冒险",
+            "value": "5"
+          },
+          {
+            "label": "配乐与剪辑",
+            "value": "6"
+          },
+          {
+            "label": "静置 · 自然生长",
+            "value": "7"
+          },
+          {
+            "label": "先建模后编程",
+            "value": "8"
+          },
+          {
+            "label": "先编程后建模",
+            "value": "9"
+          },
+          {
+            "label": "混合创作",
+            "value": "10"
+          },
+          {
+            "label": "只用 Blender",
+            "value": "11"
+          }
+        ]
+      },
+      "workshop": {
+        "text": "模拟工坊",
+        "order": 18,
+        "type": "combo",
+        "value": "0",
+        "options": [
+          {
+            "label": "折翼邮局 · ChatGPT / Codex",
+            "value": "0"
+          },
+          {
+            "label": "翻页书铺 · Claude / Claude Code",
+            "value": "1"
+          },
+          {
+            "label": "猫耳星台 · Gemini / Gemini CLI",
+            "value": "2"
+          },
+          {
+            "label": "鲸尾水车 · DeepSeek",
+            "value": "3"
+          },
+          {
+            "label": "双斧钟堡 · Grok",
+            "value": "4"
+          },
+          {
+            "label": "月白琴房 · Kimi",
+            "value": "5"
+          },
+          {
+            "label": "黑檀藏阁 · GLM",
+            "value": "6"
+          },
+          {
+            "label": "青瓷扇坊 · Qwen",
+            "value": "7"
+          },
+          {
+            "label": "风带映画馆 · Seedance",
+            "value": "8"
+          },
+          {
+            "label": "麦穗剑炉 · Mistral",
+            "value": "9"
+          },
+          {
+            "label": "绒云织屋 · Llama",
+            "value": "10"
+          },
+          {
+            "label": "海螺报亭 · MiniMax",
+            "value": "11"
+          },
+          {
+            "label": "红围巾账房 · Hunyuan",
+            "value": "12"
+          }
+        ]
+      },
+      "work": {
+        "text": "工坊动作 · 不读真实应用",
+        "order": 19,
+        "type": "combo",
+        "value": "0",
+        "options": [
+          {
+            "label": "按各户作息",
+            "value": "0"
+          },
+          {
+            "label": "模拟 App 在用",
+            "value": "1"
+          },
+          {
+            "label": "模拟 CLI 忙碌",
+            "value": "2"
+          },
+          {
+            "label": "装好小样",
+            "value": "3"
+          },
+          {
+            "label": "循环演示工作和收尾",
+            "value": "4"
+          }
+        ]
+      },
+      "response": {
+        "text": "夜空回信 · 等岛上发出问候时",
+        "order": 20,
+        "type": "combo",
+        "value": "0",
+        "options": [
+          {
+            "label": "只看看",
+            "value": "0"
+          },
+          {
+            "label": "一颗星",
+            "value": "1"
+          },
+          {
+            "label": "两颗星",
+            "value": "2"
+          },
+          {
+            "label": "三颗星",
+            "value": "3"
+          },
+          {
+            "label": "四颗星",
+            "value": "4"
+          },
+          {
+            "label": "五颗星",
+            "value": "5"
+          },
+          {
+            "label": "六颗星",
+            "value": "6"
+          }
+        ]
+      },
+      "rate": {
+        "text": "绘制帧率上限",
+        "order": 21,
+        "type": "slider",
+        "value": 18,
+        "min": 4,
+        "max": 30,
+        "precision": 0
+      }
+    }
+  }
+}

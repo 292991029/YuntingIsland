@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.zip binary
+# Exact bytes of the five files in each verified archive are kept intact.
+/WallpaperEngine/** -text
+/demo/** -text

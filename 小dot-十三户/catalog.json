@@ -1,0 +1,439 @@
+{
+  "version": "households-1",
+  "households": [
+    {
+      "owner": {
+        "id": "ChatGPT",
+        "art": "../小dot-粗颗粒AI娘/512/ChatGPT.png",
+        "credit": "ZipZipPipe"
+      },
+      "home": {
+        "id": "home-ChatGPT",
+        "title": "折翼邮局",
+        "day": "families/ChatGPT/house-day.png",
+        "night": "families/ChatGPT/house-night.png",
+        "publicExit": false
+      },
+      "pet": {
+        "id": "pet-ChatGPT",
+        "owner": "ChatGPT",
+        "home": "home-ChatGPT",
+        "name": "卷卷",
+        "features": "白龙角、折翼、封蜡",
+        "art": "families/ChatGPT/pet.png",
+        "asleep": "families/ChatGPT/pet-nap.png"
+      },
+      "routine": "GPT 把信折好，卷卷用尾巴压一下封口。来取信的场景小dot 只在院门外等。"
+    },
+    {
+      "owner": {
+        "id": "Claude",
+        "art": "../小dot-粗颗粒AI娘/512/Claude.png",
+        "credit": "ZipZipPipe"
+      },
+      "home": {
+        "id": "home-Claude",
+        "title": "翻页书铺",
+        "day": "families/Claude/house-day.png",
+        "night": "families/Claude/house-night.png",
+        "publicExit": false
+      },
+      "pet": {
+        "id": "pet-Claude",
+        "owner": "Claude",
+        "home": "home-Claude",
+        "name": "小橘",
+        "features": "铜橙花瓣、黑缎带",
+        "art": "families/Claude/pet.png",
+        "asleep": "families/Claude/pet-nap.png"
+      },
+      "routine": "Claude 念到哪儿，小橘就趴在哪一页。合书前，她会替它换上一片干花。"
+    },
+    {
+      "owner": {
+        "id": "Gemini",
+        "art": "../小dot-粗颗粒AI娘/512/Gemini.png",
+        "credit": "ZipZipPipe",
+        "alt": "../小dot-粗颗粒AI娘/512/Gemini-wink.png"
+      },
+      "home": {
+        "id": "home-Gemini",
+        "title": "猫耳星台",
+        "day": "families/Gemini/house-day.png",
+        "night": "families/Gemini/house-night.png",
+        "publicExit": false
+      },
+      "pet": {
+        "id": "pet-Gemini",
+        "owner": "Gemini",
+        "home": "home-Gemini",
+        "name": "星糖",
+        "features": "蓝紫猫耳、粉金异瞳",
+        "art": "families/Gemini/pet.png",
+        "asleep": "families/Gemini/pet-nap.png"
+      },
+      "routine": "Gemini 把一小片星光投在地上，星糖追着它绕屋一圈，最后踩回自己的垫子。"
+    },
+    {
+      "owner": {
+        "id": "DeepSeek",
+        "art": "../小dot-粗颗粒AI娘/512/DeepSeek.png",
+        "credit": "上善无形 / ZipZipPipe"
+      },
+      "home": {
+        "id": "home-DeepSeek",
+        "title": "鲸尾水车",
+        "day": "families/DeepSeek/house-day.png",
+        "night": "families/DeepSeek/house-night.png",
+        "publicExit": false
+      },
+      "pet": {
+        "id": "pet-DeepSeek",
+        "owner": "DeepSeek",
+        "home": "home-DeepSeek",
+        "name": "泡泡",
+        "features": "鲸鳍、白围边、蓝蝴蝶结",
+        "art": "families/DeepSeek/pet.png",
+        "asleep": "families/DeepSeek/pet-nap.png"
+      },
+      "routine": "DeepSeek 把小船放进水槽，泡泡用尾鳍推到对岸。路过的小dot 把小船送回来。"
+    },
+    {
+      "owner": {
+        "id": "Grok",
+        "art": "../小dot-粗颗粒AI娘/512/Grok.png",
+        "credit": "ZipZipPipe"
+      },
+      "home": {
+        "id": "home-Grok",
+        "title": "双斧钟堡",
+        "day": "families/Grok/house-day.png",
+        "night": "families/Grok/house-night.png",
+        "publicExit": false
+      },
+      "pet": {
+        "id": "pet-Grok",
+        "owner": "Grok",
+        "home": "home-Grok",
+        "name": "斧斧",
+        "features": "金色鬓卷、黑翼、小王冠",
+        "art": "families/Grok/pet.png",
+        "asleep": "families/Grok/pet-nap.png"
+      },
+      "routine": "Grok 敲一次钟，斧斧就拍两下翅膀。有时它抢拍，她就顺着它重新敲。"
+    },
+    {
+      "owner": {
+        "id": "Kimi",
+        "art": "../小dot-粗颗粒AI娘/512/Kimi.png",
+        "credit": "ZipZipPipe"
+      },
+      "home": {
+        "id": "home-Kimi",
+        "title": "月白琴房",
+        "day": "families/Kimi/house-day.png",
+        "night": "families/Kimi/house-night.png",
+        "publicExit": false
+      },
+      "pet": {
+        "id": "pet-Kimi",
+        "owner": "Kimi",
+        "home": "home-Kimi",
+        "name": "弯弯",
+        "features": "银色绒边、月牙、海军蓝缎带",
+        "art": "families/Kimi/pet.png",
+        "asleep": "families/Kimi/pet-nap.png"
+      },
+      "routine": "Kimi 弹到最后一个音，弯弯才会翻身露出月牙。她把琴盖轻轻放下。"
+    },
+    {
+      "owner": {
+        "id": "GLM",
+        "art": "../小dot-粗颗粒AI娘/512/GLM.png",
+        "credit": "ZipZipPipe"
+      },
+      "home": {
+        "id": "home-GLM",
+        "title": "黑檀藏阁",
+        "day": "families/GLM/house-day.png",
+        "night": "families/GLM/house-night.png",
+        "publicExit": false
+      },
+      "pet": {
+        "id": "pet-GLM",
+        "owner": "GLM",
+        "home": "home-GLM",
+        "name": "墨粒",
+        "features": "黑缎带、银书签",
+        "art": "families/GLM/pet.png",
+        "asleep": "families/GLM/pet-nap.png"
+      },
+      "routine": "GLM 整理书架，墨粒专挑掉在地上的书签捡。捡齐后两只小爪会压着最上面那张。"
+    },
+    {
+      "owner": {
+        "id": "Qwen",
+        "art": "../小dot-粗颗粒AI娘/512/Qwen.png",
+        "credit": "ZipZipPipe"
+      },
+      "home": {
+        "id": "home-Qwen",
+        "title": "青瓷扇坊",
+        "day": "families/Qwen/house-day.png",
+        "night": "families/Qwen/house-night.png",
+        "publicExit": false
+      },
+      "pet": {
+        "id": "pet-Qwen",
+        "owner": "Qwen",
+        "home": "home-Qwen",
+        "name": "团扇",
+        "features": "蓝白折扇、金穗",
+        "art": "families/Qwen/pet.png",
+        "asleep": "families/Qwen/pet-nap.png"
+      },
+      "routine": "Qwen 在窗前晾扇面，团扇守着穗子。风来时它抱紧穗子，等她收扇。"
+    },
+    {
+      "owner": {
+        "id": "Seedance",
+        "art": "../小dot-粗颗粒AI娘/512/Seedance.png",
+        "credit": "ZipZipPipe"
+      },
+      "home": {
+        "id": "home-Seedance",
+        "title": "风带映画馆",
+        "day": "families/Seedance/house-day.png",
+        "night": "families/Seedance/house-night.png",
+        "publicExit": false
+      },
+      "pet": {
+        "id": "pet-Seedance",
+        "owner": "Seedance",
+        "home": "home-Seedance",
+        "name": "咔嚓",
+        "features": "青紫飘带、胶片夹",
+        "art": "families/Seedance/pet.png",
+        "asleep": "families/Seedance/pet-nap.png"
+      },
+      "routine": "Seedance 举起镜头，咔嚓就举起胶片夹。每次合影，它总比路过的小dot 慢半拍。"
+    },
+    {
+      "owner": {
+        "id": "Mistral",
+        "art": "../小dot-粗颗粒AI娘/512/Mistral.png",
+        "credit": "ZipZipPipe"
+      },
+      "home": {
+        "id": "home-Mistral",
+        "title": "麦穗剑炉",
+        "day": "families/Mistral/house-day.png",
+        "night": "families/Mistral/house-night.png",
+        "publicExit": false
+      },
+      "pet": {
+        "id": "pet-Mistral",
+        "owner": "Mistral",
+        "home": "home-Mistral",
+        "name": "麦尖",
+        "features": "绯红羽帽、金麦穗",
+        "art": "families/Mistral/pet.png",
+        "asleep": "families/Mistral/pet-nap.png"
+      },
+      "routine": "Mistral 留下第一粒面包屑，麦尖把它推给最先路过的小dot，再回来讨第二粒。"
+    },
+    {
+      "owner": {
+        "id": "Llama",
+        "art": "../小dot-粗颗粒AI娘/512/Llama.png",
+        "credit": "ZipZipPipe"
+      },
+      "home": {
+        "id": "home-Llama",
+        "title": "绒云织屋",
+        "day": "families/Llama/house-day.png",
+        "night": "families/Llama/house-night.png",
+        "publicExit": false
+      },
+      "pet": {
+        "id": "pet-Llama",
+        "owner": "Llama",
+        "home": "home-Llama",
+        "name": "棉团",
+        "features": "羊驼耳、蓬松白绒、蓝线结",
+        "art": "families/Llama/pet.png",
+        "asleep": "families/Llama/pet-nap.png"
+      },
+      "routine": "Llama 在窗边卷毛线，棉团钻进线篮，只剩两只耳朵露在外面。"
+    },
+    {
+      "owner": {
+        "id": "MiniMax",
+        "art": "../小dot-粗颗粒AI娘/512/MiniMax.png",
+        "credit": "ZipZipPipe"
+      },
+      "home": {
+        "id": "home-MiniMax",
+        "title": "海螺报亭",
+        "day": "families/MiniMax/house-day.png",
+        "night": "families/MiniMax/house-night.png",
+        "publicExit": false
+      },
+      "pet": {
+        "id": "pet-MiniMax",
+        "owner": "MiniMax",
+        "home": "home-MiniMax",
+        "name": "小螺",
+        "features": "粉白记者帽、螺壳",
+        "art": "families/MiniMax/pet.png",
+        "asleep": "families/MiniMax/pet-nap.png"
+      },
+      "routine": "MiniMax 采访完回家，小螺把螺壳贴在她耳边，像是在重播今天的海风。"
+    },
+    {
+      "owner": {
+        "id": "Hunyuan",
+        "art": "../小dot-粗颗粒AI娘/512/Hunyuan.png",
+        "credit": "ZipZipPipe"
+      },
+      "home": {
+        "id": "home-Hunyuan",
+        "title": "红围巾账房",
+        "day": "families/Hunyuan/house-day.png",
+        "night": "families/Hunyuan/house-night.png",
+        "publicExit": false
+      },
+      "pet": {
+        "id": "pet-Hunyuan",
+        "owner": "Hunyuan",
+        "home": "home-Hunyuan",
+        "name": "小算",
+        "features": "红围巾、算盘珠、企鹅肚",
+        "art": "families/Hunyuan/pet.png",
+        "asleep": "families/Hunyuan/pet-nap.png"
+      },
+      "routine": "混元拨一颗珠子，小算就点一下头。数到第十颗时，它会把围巾拉到眼睛上。"
+    }
+  ],
+  "scene": {
+    "entrances": [
+      {
+        "id": "Hall",
+        "title": "星钟会馆",
+        "role": "main",
+        "dots": [
+          "visitor-0",
+          "visitor-1",
+          "visitor-2"
+        ],
+        "size": 80,
+        "threshold": [
+          40,
+          76
+        ],
+        "open": "scene/Hall/open.png",
+        "closed": "scene/Hall/closed.png",
+        "mask": "scene/Hall/mask.png",
+        "lip": "scene/Hall/lip.png",
+        "openNight": "scene/Hall/open-night.png",
+        "closedNight": "scene/Hall/closed-night.png"
+      },
+      {
+        "id": "Ferry",
+        "title": "渡口小站",
+        "role": "secondary",
+        "dots": [
+          "visitor-3",
+          "visitor-4"
+        ],
+        "size": 48,
+        "threshold": [
+          24,
+          44
+        ],
+        "open": "scene/Ferry/open.png",
+        "closed": "scene/Ferry/closed.png",
+        "mask": "scene/Ferry/mask.png",
+        "lip": "scene/Ferry/lip.png",
+        "openNight": "scene/Ferry/open-night.png",
+        "closedNight": "scene/Ferry/closed-night.png"
+      },
+      {
+        "id": "Acorn",
+        "title": "橡果驿舍",
+        "role": "secondary",
+        "dots": [
+          "visitor-5",
+          "visitor-6"
+        ],
+        "size": 48,
+        "threshold": [
+          24,
+          44
+        ],
+        "open": "scene/Acorn/open.png",
+        "closed": "scene/Acorn/closed.png",
+        "mask": "scene/Acorn/mask.png",
+        "lip": "scene/Acorn/lip.png",
+        "openNight": "scene/Acorn/open-night.png",
+        "closedNight": "scene/Acorn/closed-night.png"
+      }
+    ],
+    "dots": [
+      {
+        "id": "visitor-0",
+        "name": "晨露",
+        "art": "scene/dots/0.png"
+      },
+      {
+        "id": "visitor-1",
+        "name": "麦芽",
+        "art": "scene/dots/1.png"
+      },
+      {
+        "id": "visitor-2",
+        "name": "青禾",
+        "art": "scene/dots/2.png"
+      },
+      {
+        "id": "visitor-3",
+        "name": "小浪",
+        "art": "scene/dots/3.png"
+      },
+      {
+        "id": "visitor-4",
+        "name": "浮沫",
+        "art": "scene/dots/4.png"
+      },
+      {
+        "id": "visitor-5",
+        "name": "松栗",
+        "art": "scene/dots/5.png"
+      },
+      {
+        "id": "visitor-6",
+        "name": "苔团",
+        "art": "scene/dots/6.png"
+      }
+    ]
+  },
+  "coordinates": "pixels from top left",
+  "anchors": {
+    "owner": [
+      256,
+      480
+    ],
+    "pet": [
+      20,
+      38
+    ],
+    "house": [
+      20,
+      36
+    ],
+    "sceneDot": [
+      12,
+      23
+    ]
+  }
+}
