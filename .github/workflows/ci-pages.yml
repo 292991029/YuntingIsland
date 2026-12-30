@@ -1,0 +1,121 @@
+name: CI & Pages
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install dependencies
+        run: npm ci --include=optional --ignore-scripts
+      - name: Run art and simulation checks
+        run: npm test
+
+  deploy-pages:
+    needs: test
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Assemble static preview site
+        run: |
+          mkdir -p _site
+          cp -r demo _site/demo
+          cp -r docs _site/docs
+          cat <<'EOF' > _site/index.html
+          <!doctype html>
+          <html lang="zh-CN">
+          <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1">
+            <meta name="color-scheme" content="dark">
+            <title>云汀岛 · Yunting Island 在线试看</title>
+            <style>
+              :root { color-scheme: dark; --bg: #080f28; --card: #10192e; --paper: #f4e8ce; --gold: #eac38d; --sub: #bec7d5; --line: #a9c1eb2f; }
+              * { box-sizing: border-box; }
+              body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 32px 20px; background: radial-gradient(circle at top, #18254a 0%, var(--bg) 65%); color: var(--paper); font: 15px/1.65 "Microsoft YaHei UI", "PingFang SC", system-ui, sans-serif; }
+              main { width: 100%; max-width: 780px; }
+              h1 { margin: 0 0 8px; font-size: 32px; letter-spacing: 0.04em; color: var(--gold); }
+              p.lead { margin: 0 0 28px; color: var(--sub); }
+              .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+              .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px; }
+              .card h2 { margin: 0 0 8px; font-size: 19px; color: var(--paper); }
+              .card p { margin: 0 0 16px; color: var(--sub); font-size: 14px; }
+              .card img { width: 100%; border-radius: 8px; margin-bottom: 14px; border: 1px solid var(--line); display: block; }
+              .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+              a.btn { display: inline-block; padding: 8px 14px; border-radius: 8px; text-decoration: none; font-size: 14px; border: 1px solid var(--line); color: var(--paper); }
+              a.btn.primary { background: var(--gold); color: #10192e; border-color: var(--gold); font-weight: 600; }
+              footer { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; color: var(--sub); }
+              footer a { color: var(--gold); text-decoration: none; }
+            </style>
+          </head>
+          <body>
+            <main>
+              <h1>云汀岛 · Yunting Island</h1>
+              <p class="lead">一座漂在云海里的离线像素小岛。选一组邻居直接在浏览器中试看，或前往 Releases 下载 Wallpaper Engine 安装包。</p>
+              <div class="grid">
+                <section class="card">
+                  <img src="./docs/dots-dusk.png" alt="小圆邻居的黄昏">
+                  <h2>小圆邻居</h2>
+                  <p>13 只职业小 dot、13 只小伙伴与 7 位信使，轮播小聚、串门与散步。</p>
+                  <div class="actions">
+                    <a class="btn primary" href="./demo/dots.html">在线试看</a>
+                    <a class="btn" href="https://github.com/292991029/YuntingIsland/releases/latest/download/YuntingDots.zip">下载 ZIP</a>
+                  </div>
+                </section>
+                <section class="card">
+                  <img src="./docs/after-dusk.png" alt="一起去串门完整版">
+                  <h2>一起去串门 · 完整版</h2>
+                  <p>13 位像素 AI 娘、各自的小 dot 与 7 位信使，含朋友册、岛志、试养与导出工具。</p>
+                  <div class="actions">
+                    <a class="btn primary" href="./demo/full.html">在线试看</a>
+                    <a class="btn" href="https://github.com/292991029/YuntingIsland/releases/latest/download/YuntingFriends.zip">下载 ZIP</a>
+                  </div>
+                </section>
+              </div>
+              <footer>
+                <a href="./docs/compare.html">前后对比视图</a>
+                <a href="https://github.com/292991029/YuntingIsland/releases/latest">全部安装包与校验值</a>
+                <a href="https://github.com/292991029/YuntingIsland/blob/main/NOTICE.md">署名与许可</a>
+                <a href="https://github.com/292991029/YuntingIsland">GitHub 仓库</a>
+              </footer>
+            </main>
+          </body>
+          </html>
+          EOF
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

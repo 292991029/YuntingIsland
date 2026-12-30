@@ -1,0 +1,38 @@
+name: Publish v1.0.0 Release
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify package SHA-256 checksums
+        working-directory: packages
+        run: sha256sum -c SHA256SUMS
+      - name: Create GitHub Release v1.0.0
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cat <<'EOF' > /tmp/release-notes.md
+          云汀岛双版本 Wallpaper Engine 离线壁纸安装包（自仓库 `packages/` 迁移至 Releases 分发，避免后续更新持续膨胀 Git 历史）。
+
+          ### 安装方式
+          解压后将 `YuntingDots` 或 `YuntingFriends` 文件夹放入 Wallpaper Engine 安装目录下的 `projects/myprojects/`，在壁纸编辑器中选择「查看所有项目」打开。
+
+          ### SHA-256 校验值
+          - `YuntingDots.zip`: `9df2b77a0e447a3dc6800d0015e9a85dd16521e943a91b70712f97a8464db320`
+          - `YuntingFriends.zip`: `b805e9f69878cf9f3f38293db1684692812a1ed5386214536eff380d8b9905e8`
+
+          署名、来源与角色授权说明见仓库 [NOTICE.md](https://github.com/292991029/YuntingIsland/blob/main/NOTICE.md)。
+          EOF
+          gh release create v1.0.0 packages/YuntingDots.zip packages/YuntingFriends.zip \
+            --title "v1.0.0 · 云汀岛双版本壁纸安装包" \
+            --notes-file /tmp/release-notes.md
