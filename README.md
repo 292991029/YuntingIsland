@@ -8,12 +8,12 @@
 
 [Steam 创意工坊 · 小圆邻居](https://steamcommunity.com/sharedfiles/filedetails/?id=3859694131)。完整版在下表单独提供。
 
-两个版本都能离线运行。下载 HTML 到本地后用浏览器打开。安装壁纸请下载对应的 ZIP，保留里面的完整文件夹。
+两个版本都能离线运行：可点击下方「在线试看」直接体验（[试看首页](https://292991029.github.io/YuntingIsland/)），或下载 HTML 到本地用浏览器打开。安装壁纸请从 [Releases](https://github.com/292991029/YuntingIsland/releases/latest) 下载对应的 ZIP，保留里面的完整文件夹。
 
 | 版本 | 住户 | 浏览器试看 | Wallpaper Engine |
 | --- | --- | --- | --- |
-| **小圆邻居** | 13 只职业小 dot、13 只小伙伴和 7 位信使 | [下载 dots.html](https://github.com/292991029/YuntingIsland/raw/refs/heads/main/demo/dots.html) | [下载 YuntingDots.zip](https://github.com/292991029/YuntingIsland/raw/refs/heads/main/packages/YuntingDots.zip) · [说明](WallpaperEngine/YuntingDots/使用说明.md) |
-| **一起去串门 · 完整版** | 13 位像素 AI 娘、各自的小 dot 和 7 位信使 | [下载 full.html](https://github.com/292991029/YuntingIsland/raw/refs/heads/main/demo/full.html) | [下载 YuntingFriends.zip](https://github.com/292991029/YuntingIsland/raw/refs/heads/main/packages/YuntingFriends.zip) · [说明](WallpaperEngine/YuntingFriends/使用说明.md) |
+| **小圆邻居** | 13 只职业小 dot、13 只小伙伴和 7 位信使 | [在线试看](https://292991029.github.io/YuntingIsland/demo/dots.html) · [下载 dots.html](https://github.com/292991029/YuntingIsland/raw/refs/heads/main/demo/dots.html) | [下载 YuntingDots.zip](https://github.com/292991029/YuntingIsland/releases/latest/download/YuntingDots.zip) · [说明](WallpaperEngine/YuntingDots/使用说明.md) |
+| **一起去串门 · 完整版** | 13 位像素 AI 娘、各自的小 dot 和 7 位信使 | [在线试看](https://292991029.github.io/YuntingIsland/demo/full.html) · [下载 full.html](https://github.com/292991029/YuntingIsland/raw/refs/heads/main/demo/full.html) | [下载 YuntingFriends.zip](https://github.com/292991029/YuntingIsland/releases/latest/download/YuntingFriends.zip) · [说明](WallpaperEngine/YuntingFriends/使用说明.md) |
 
 **安装**　解压后将 YuntingDots 或 YuntingFriends 文件夹放进 Wallpaper Engine 安装目录下的 `projects/myprojects/`。进入壁纸编辑器，选择「查看所有项目」打开。已有同名项目时请单独保留原目录。[项目文件](WallpaperEngine) · [安装包校验值](packages/SHA256SUMS)
 
@@ -34,7 +34,7 @@
 
 [查看本轮前后对比和五处细节](docs/comparison.png) · [打磨前原图](docs/before-dusk.png) · [测试与构建记录](docs/verification.md)
 
-[下载源码](https://github.com/292991029/YuntingIsland/archive/refs/heads/main.zip) 并解压，打开 `docs/compare.html`，就能拖动分隔线，对照白天、黄昏与深夜的全景和局部。
+[下载源码](https://github.com/292991029/YuntingIsland/archive/refs/heads/main.zip) 并解压，打开 [在线对比页](https://292991029.github.io/YuntingIsland/docs/compare.html) 或本地 `docs/compare.html`，就能拖动分隔线，对照白天、黄昏与深夜的全景和局部。
 
 ## 从源码运行
 

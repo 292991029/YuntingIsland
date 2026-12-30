@@ -10,3 +10,4 @@ checks/
 Thumbs.db
 .env*
 *.local
+packages/*.zip
